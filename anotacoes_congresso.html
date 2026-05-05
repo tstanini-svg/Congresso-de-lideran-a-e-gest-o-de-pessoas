@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anotações — Congresso de Liderança</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0d1b2e;
+    --ocean: #1a3a5c;
+    --teal: #0e7490;
+    --gold: #c9a84c;
+    --gold-light: #f0d080;
+    --cream: #f8f4ed;
+    --warm: #ede8df;
+    --text: #1a1a2e;
+    --muted: #6b7280;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--navy);
+    color: var(--cream);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Background nautical texture */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      radial-gradient(ellipse at 20% 50%, rgba(14, 116, 144, 0.12) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 20%, rgba(201, 168, 76, 0.08) 0%, transparent 50%),
+      radial-gradient(ellipse at 60% 80%, rgba(26, 58, 92, 0.4) 0%, transparent 60%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 0 20px 60px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* HEADER */
+  .header {
+    text-align: center;
+    padding: 50px 20px 40px;
+    position: relative;
+  }
+
+  .header-tag {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    border: 1px solid rgba(201, 168, 76, 0.4);
+    padding: 6px 16px;
+    border-radius: 2px;
+    margin-bottom: 24px;
+  }
+
+  .header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 7vw, 42px);
+    font-weight: 700;
+    line-height: 1.15;
+    color: var(--cream);
+    margin-bottom: 8px;
+  }
+
+  .header h1 span {
+    color: var(--gold);
+    font-style: italic;
+  }
+
+  .header-sub {
+    font-size: 13px;
+    color: rgba(248, 244, 237, 0.5);
+    letter-spacing: 1px;
+    margin-top: 16px;
+  }
+
+  .anchor-icon {
+    font-size: 28px;
+    margin-bottom: 12px;
+    display: block;
+    opacity: 0.8;
+  }
+
+  /* Divider */
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 32px 0;
+  }
+  .divider::before, .divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(201,168,76,0.4), transparent);
+  }
+  .divider-icon { color: var(--gold); font-size: 14px; opacity: 0.7; }
+
+  /* SPEAKER SECTION */
+  .speaker-block {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(201, 168, 76, 0.2);
+    border-left: 3px solid var(--gold);
+    border-radius: 4px;
+    padding: 28px 28px 24px;
+    margin-bottom: 20px;
+    animation: fadeUp 0.6s ease both;
+  }
+  .speaker-block:nth-child(2) { animation-delay: 0.1s; }
+  .speaker-block:nth-child(3) { animation-delay: 0.2s; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .speaker-label {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 6px;
+  }
+
+  .speaker-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--cream);
+    margin-bottom: 4px;
+  }
+
+  .speaker-theme {
+    font-size: 12px;
+    color: rgba(248,244,237,0.45);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+  }
+
+  /* Points */
+  .points-title {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 12px;
+    font-weight: 500;
+  }
+
+  .point-item {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 12px;
+    align-items: flex-start;
+  }
+
+  .point-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--gold);
+    margin-top: 7px;
+    flex-shrink: 0;
+    opacity: 0.8;
+  }
+
+  .point-text {
+    font-size: 14px;
+    line-height: 1.65;
+    color: rgba(248,244,237,0.85);
+  }
+
+  .point-text strong {
+    color: var(--cream);
+    font-weight: 500;
+  }
+
+  /* Quotes */
+  .quote-block {
+    background: rgba(14, 116, 144, 0.1);
+    border-left: 2px solid var(--teal);
+    border-radius: 2px;
+    padding: 16px 18px;
+    margin: 16px 0;
+    position: relative;
+  }
+
+  .quote-mark {
+    font-family: 'Playfair Display', serif;
+    font-size: 48px;
+    color: var(--teal);
+    line-height: 1;
+    position: absolute;
+    top: 4px;
+    left: 14px;
+    opacity: 0.4;
+  }
+
+  .quote-text {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--cream);
+    padding-left: 20px;
+  }
+
+  .quote-author {
+    font-size: 11px;
+    color: var(--teal);
+    letter-spacing: 1.5px;
+    margin-top: 8px;
+    padding-left: 20px;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+
+  /* Reflection */
+  .reflection-block {
+    background: linear-gradient(135deg, rgba(201,168,76,0.08), rgba(14,116,144,0.06));
+    border: 1px solid rgba(201,168,76,0.25);
+    border-radius: 4px;
+    padding: 22px 22px;
+    margin-top: 18px;
+  }
+
+  .reflection-label {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 10px;
+    font-weight: 500;
+  }
+
+  .reflection-text {
+    font-size: 13px;
+    line-height: 1.75;
+    color: rgba(248,244,237,0.75);
+    font-style: italic;
+  }
+
+  /* Tag list */
+  .tag-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 16px;
+  }
+
+  .tag {
+    font-size: 11px;
+    padding: 4px 12px;
+    border: 1px solid rgba(14,116,144,0.4);
+    border-radius: 20px;
+    color: var(--teal);
+    background: rgba(14,116,144,0.08);
+    letter-spacing: 0.5px;
+  }
+
+  /* Big quote highlight */
+  .highlight-quote {
+    text-align: center;
+    padding: 36px 24px;
+    margin: 32px 0;
+    position: relative;
+  }
+
+  .highlight-quote::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at center, rgba(201,168,76,0.06), transparent 70%);
+    pointer-events: none;
+  }
+
+  .highlight-quote-text {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(16px, 4.5vw, 22px);
+    font-style: italic;
+    line-height: 1.6;
+    color: var(--cream);
+    margin-bottom: 12px;
+  }
+
+  .highlight-quote-text em {
+    color: var(--gold-light);
+    font-style: normal;
+  }
+
+  .highlight-quote-author {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* Footer */
+  .footer {
+    text-align: center;
+    padding: 40px 20px 20px;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    margin-top: 40px;
+  }
+
+  .footer-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    color: var(--cream);
+    margin-bottom: 4px;
+  }
+
+  .footer-role {
+    font-size: 12px;
+    color: var(--gold);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+
+  .footer-date {
+    font-size: 11px;
+    color: rgba(248,244,237,0.3);
+    letter-spacing: 1px;
+  }
+
+  /* Scroll indicator */
+  .scroll-hint {
+    text-align: center;
+    padding: 12px;
+    font-size: 11px;
+    color: rgba(248,244,237,0.25);
+    letter-spacing: 1px;
+  }
+
+  @media (max-width: 480px) {
+    .speaker-block { padding: 22px 18px; }
+    .highlight-quote { padding: 28px 16px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- HEADER -->
+  <div class="header">
+    <span class="anchor-icon">⚓</span>
+    <div class="header-tag">Anotações • 04 de Maio de 2026</div>
+    <h1>Congresso de <span>Liderança</span><br>& Gestão de Pessoas</h1>
+    <p class="header-sub">Mário Sérgio Cortella · Alfredo Rocha · Franco Júnior</p>
+  </div>
+
+  <div class="scroll-hint">↓ role para ver as anotações</div>
+
+  <div class="divider"><span class="divider-icon">◆</span></div>
+
+  <!-- PALESTRA 1 -->
+  <div class="speaker-block">
+    <div class="speaker-label">Palestra 1</div>
+    <div class="speaker-name">Franco Júnior</div>
+    <div class="speaker-theme">Tema: Comunicação do Líder</div>
+
+    <div class="points-title">Pontos Principais</div>
+
+    <div class="point-item">
+      <div class="point-dot"></div>
+      <p class="point-text"><strong>Congruência entre fala e gestos:</strong> o líder precisa alinhar o que comunica verbalmente com sua linguagem corporal — sem essa coerência, a mensagem perde força.</p>
+    </div>
+    <div class="point-item">
+      <div class="point-dot"></div>
+      <p class="point-text"><strong>Oratória vai além do palco:</strong> comunicar-se bem não é só para grandes apresentações. Aplica-se a reuniões, encontros diários e conversas cotidianas com a equipe.</p>
+    </div>
+    <div class="point-item">
+      <div class="point-dot"></div>
+      <p class="point-text"><strong>Técnicas de oratória</strong> são fundamentais para que o líder consiga se conectar e influenciar sua equipe de forma genuína.</p>
+    </div>
+
+    <div class="reflection-block">
+      <div class="reflection-label">⚓ Reflexão — Contexto Naval</div>
+      <p class="reflection-text">
+        "Meu palco são as reuniões diárias e as conversas com a tripulação — momentos em que transmito não só tarefas, mas os valores que guiam o trabalho a bordo. Cada conversa é uma oportunidade de liderar pelo exemplo e pela comunicação. Inclusive com o escritório: informar sobre operações, apresentar ideias, reconhecer o bom trabalho — cada mensagem enviada também é um momento de liderança."
+      </p>
+    </div>
+  </div>
+
+  <div class="divider"><span class="divider-icon">◆</span></div>
+
+  <!-- PALESTRA 2 -->
+  <div class="speaker-block">
+    <div class="speaker-label">Palestra 2 · 36 anos de carreira</div>
+    <div class="speaker-name">Alfredo Rocha</div>
+    <div class="speaker-theme">Tema: Liderança</div>
+
+    <div class="points-title">A Força do Líder</div>
+
+    <div class="quote-block">
+      <div class="quote-mark">"</div>
+      <p class="quote-text">Uma empresa nunca será mais firme e forte do que as pessoas que a lideram. A ideia boa sem liderança não sai do papel — com uma boa liderança, se torna um projeto de sucesso.</p>
+      <p class="quote-author">— Alfredo Rocha</p>
+    </div>
+
+    <div class="points-title" style="margin-top:20px">Responsabilidade vs. Culpa</div>
+    <div class="point-item">
+      <div class="point-dot"></div>
+      <p class="point-text"><strong>Não se culpa o colaborador — mas pode-se responsabilizá-lo.</strong> O líder que culpa sua equipe está falhando na própria gestão.</p>
+    </div>
+
+    <div class="points-title" style="margin-top:16px">O Papel do Líder com sua Equipe</div>
+    <div class="tag-list">
+      <span class="tag">Conscientizar</span>
+      <span class="tag">Cobrar</span>
+      <span class="tag">Treinar</span>
+      <span class="tag">Educar</span>
+      <span class="tag">Motivar</span>
+      <span class="tag">Dispensar se necessário</span>
+      <span class="tag">Nunca culpar</span>
+    </div>
+
+    <div class="quote-block" style="margin-top:20px">
+      <div class="quote-mark">"</div>
+      <p class="quote-text">Liderança não se trata do que vai ganhar, mas do que vai entregar. Precisa ter entrega para ter retorno.</p>
+      <p class="quote-author">— Alfredo Rocha</p>
+    </div>
+
+    <div class="quote-block">
+      <div class="quote-mark">"</div>
+      <p class="quote-text">Não há espaço para preguiça em liderança. Quem mais trabalha na equipe é o líder.</p>
+      <p class="quote-author">— Alfredo Rocha</p>
+    </div>
+
+    <div class="points-title" style="margin-top:20px">Liderança Ontem e Hoje</div>
+    <div class="point-item">
+      <div class="point-dot"></div>
+      <p class="point-text"><strong>Visão ultrapassada:</strong> "Vou ganhar mais, trabalhar menos e mandar." — um equívoco que ainda persiste.</p>
+    </div>
+    <div class="point-item">
+      <div class="point-dot"></div>
+      <p class="point-text"><strong>Liderança hoje:</strong> inspirar e influenciar pessoas — com presença, exemplo e responsabilidade genuína.</p>
+    </div>
+  </div>
+
+  <!-- BIG QUOTE -->
+  <div class="highlight-quote">
+    <p class="highlight-quote-text">
+      "A maior habilidade de um líder é desenvolver<br>
+      <em>qualidades extraordinárias</em><br>
+      em pessoas comuns."
+    </p>
+    <p class="highlight-quote-author">Abraham Lincoln · citado por Alfredo Rocha</p>
+  </div>
+
+  <div class="divider"><span class="divider-icon">◆</span></div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div class="footer-name">Imediata de Navio · Cursando APNT</div>
+    <div class="footer-role">Em formação para o Comando ⚓</div>
+    <div class="footer-date">Congresso de Liderança & Gestão de Pessoas · 04 maio 2026</div>
+  </div>
+
+</div>
+</body>
+</html>
